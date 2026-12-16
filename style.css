@@ -102,3 +102,97 @@ h2{margin-bottom:var(--space-xl)}
 :disabled{opacity:.5;cursor:not-allowed}
 .wave:focus-visible{outline-offset:-4px}
 @media(max-width:760px){.wave label:not(.warm){transform:translate(12%,-140%)}}
+
+/* Story pages */
+:root{--peach:#efb59c;--mild:#edb199}
+.chapter{padding-block:clamp(56px,7vw,112px)}
+.chapter h2{margin-bottom:var(--space-xl)}
+.chapter h3{max-width:36em;line-height:1.42}
+.chapter h4{font:700 clamp(20px,1.7vw,27px)/1.5 var(--font-display);margin:var(--space-lg) 0 var(--space-xs)}
+.block{border-top:1px solid var(--rule);padding-block:var(--space-2xl);margin-top:var(--space-xl)}
+.block+.block{margin-top:0}
+.duo,.split,.mini,.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,80px);align-items:center;margin-block:var(--space-xl)}
+.duo{grid-template-columns:minmax(0, .72fr) minmax(0,1.28fr)}
+.mini{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-lg)}
+.facts{grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--rule);padding-block:var(--space-lg)}
+.facts strong{display:block;font:32px var(--num);color:var(--cold)}
+.stat{font:clamp(27px,3vw,46px) var(--num);margin-block:var(--space-lg)}
+.chapter p.bridge{font:clamp(23px,2.4vw,36px)/1.7 var(--font-display);max-width:28em;margin:var(--space-xl) auto;text-align:center;color:var(--color-ink)}
+.controls,.row,.mapLegend,.flow{display:flex;align-items:center;gap:var(--space-md);flex-wrap:wrap;margin-block:var(--space-lg)}
+.controls input{flex:1;min-width:96px}
+.row,.flow{justify-content:space-between}
+.chapter button{cursor:pointer;font:inherit;color:var(--color-ink);padding:var(--space-xs) var(--space-md);background:transparent;border:1px solid var(--rule)}
+.chapter button:hover,.chapter button[aria-pressed=true],.chapter button.primary{color:var(--color-paper);background:var(--color-ink)}
+.chapter button.primary:hover{background:var(--cold)}
+.chapter button:disabled{cursor:default}
+.chapter select{max-width:100%}
+.plot{height:320px;width:100%;min-width:0;margin-block:var(--space-md)}
+.tall{height:400px}
+.short{height:192px}
+.mapHost canvas,#poster{display:block;width:100%;height:auto}
+.mapHost canvas,.stripe{cursor:pointer}
+.mapLegend{font-size:13px;color:var(--color-muted);gap:var(--space-xs)}
+.mapLegend b{height:8px;flex:1}
+.mapLegend .diverge{background:linear-gradient(to right,var(--blue),var(--pale),var(--red))}
+.hotScale{background:linear-gradient(to right,var(--pale),var(--red))}
+.coolScale{background:linear-gradient(to right,var(--pale),var(--blue))}
+.mapLegend i{display:inline-block;width:12px;height:12px;margin-right:var(--space-2xs)}
+#poster{max-width:490px;margin:auto;box-shadow:0 12px 48px var(--rule)}
+#matrix,#intervals{max-height:680px;overflow:auto;position:relative}
+#matrix>div{position:sticky;top:0;background:var(--color-paper)}
+#matrix button,#intervals button{width:100%;padding:0;border:none;border-bottom:1px solid var(--rule);text-align:left;font-size:14px}
+#matrix span{padding:var(--space-xs)}
+#matrix button:hover span:not(:first-child){color:var(--color-ink)}
+#intervals button{display:grid;grid-template-columns:9em 1fr 4em;gap:var(--space-md);padding:var(--space-xs)}
+#intervals span{position:relative;background:linear-gradient(to right,transparent 49.8%,var(--rule) 49.8% 50.2%,transparent 50.2%)}
+#intervals i{position:absolute;background:var(--coral);height:4px;top:45%}
+.selected{outline:2px solid var(--color-ink);outline-offset:-2px}
+#clouds{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-sm);text-align:center}
+#clouds button{border:none;color:var(--cold);padding:var(--space-2xs);font-family:var(--font-display)}
+#clouds div+div button{color:var(--hot)}
+#clouds button:hover,#clouds button[aria-pressed=true]{color:var(--color-paper)}
+blockquote{font:23px/1.65 var(--font-display);margin:var(--space-lg) 0}
+.water{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(to right,var(--peach),var(--pale));padding:var(--space-xl) var(--space-xs);margin-bottom:var(--space-sm)}
+.water.p0{background:var(--peach)}
+.water.p2{background:var(--pale)}
+.water strong:after{display:block;content:"←";text-align:center;font-size:32px;animation:wind 2s infinite}
+.water.p0 strong:after{animation-duration:4s}
+.water.p2 strong:after{animation-duration:1s}
+@keyframes wind{from{transform:translateX(40%);opacity:.3}to{transform:translateX(-40%);opacity:1}}
+.flow strong{font:clamp(18px,2.3vw,34px) var(--font-display)}
+.flow strong+strong:before{content:"→";margin-right:var(--space-lg);color:var(--hot)}
+#riskCalendar .stripe,#calendar .stripe{min-height:18px}
+#compare svg{width:100%;fill:var(--color-ink)}
+#analog{min-width:0}
+@media(max-width:800px){
+.split,.duo,.mini{grid-template-columns:minmax(0,1fr);gap:var(--space-md);margin-block:var(--space-lg)}
+.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.facts strong{font-size:24px}
+.block{padding-block:var(--space-xl)}
+.controls,.flow{gap:var(--space-xs)}
+.flow strong+strong:before{margin-right:var(--space-2xs)}
+.flow strong{font-size:16px}
+.plot:not(.short){height:285px}
+#matrix button{font-size:13px}
+#matrix span{padding:var(--space-xs) var(--space-2xs)}
+#intervals button{grid-template-columns:6em 1fr 3em}
+#compare text{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){.water strong:after{animation:none}}
+
+.guideLinks{display:flex;flex-wrap:wrap;gap:var(--space-lg);margin-bottom:var(--space-2xl);padding-bottom:var(--space-md);border-bottom:1px solid var(--rule)}
+.guideLinks a{color:var(--color-muted);text-decoration:none}
+.guideLinks a:hover{color:var(--hot);text-decoration:underline}
+.chapter h3{scroll-margin-top:var(--space-xl)}
+#probability .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-2xs);margin:0;font-size:14px}
+#probability strong{padding:var(--space-xs);text-align:center;font-weight:400}
+#waves{margin-top:var(--space-lg)}
+#waves button{display:grid;grid-template-columns:8em minmax(0,1fr);align-items:center;text-align:left;width:100%;border:none;border-bottom:1px solid var(--rule)}
+#violin svg,#waves svg{width:100%;fill:var(--color-ink)}
+#riskCalendar .stripe,#calendar .stripe{background:var(--ice)}
+#riskCalendar .stripe span,#calendar .stripe span{background:var(--color-paper)}
+@media(max-width:760px){
+.guideLinks{gap:var(--space-sm);font-size:14px;margin-bottom:var(--space-xl)}
+#waves button{font-size:13px;grid-template-columns:6em minmax(0,1fr)}
+#violin text{font-size:21px}
+}

@@ -12,27 +12,57 @@
 </section>
 
 <section id="past" class="chapter wrap">
-<h2><span>01</span>历冬</h2>
-<div class="pair"><div><h3>从短袖到羽绒服，只有几天？</h3><p>武汉的模式重建显示，12 月 5 日至 8 日，日最高气温下降了 20.2℃。把时间拉长到 25 个冬季，看看你的家乡经历了怎样的冷暖变化。</p>
-<label>选择地区 <select id="region"></select></label><label>时段 <select id="period"><option>整个冬季</option><option>12 月</option><option>1 月</option><option>2 月</option></select></label></div>
-<div><h3 id="climateTitle">冬季气温距平</h3><div id="climate"></div><p id="climateNote"></p></div></div>
-<details><summary>把中国冬季放进全球气候条纹中</summary><div id="stripes"></div><p>全球序列以 1951 至 1980 年为基准。中国各地以 1991 至 2020 年为基准，颜色深浅仅在同一基准内比较。</p></details>
-</section>
+<h2><span>01</span>历冬</h2><div class="guideLinks"><a href="#past1">武汉天气</a><a href="#past2">冬日讨论</a><a href="#past3">历史对照</a><a href="#past4">气候条纹</a></div><h3 id="past1">从短袖到羽绒服，武汉用了几天？</h3>
+<div class="duo"><div><p>12 月 5 日，武汉街头又出现了短袖。三天后，日最高气温只剩个位数。拖动日期，看看这场降温有多快。</p><div class="stat" id="tempDay"></div><input type="range" aria-label="武汉十二月日期" id="date" min="1" max="15" value="8"><p id="tempStory"></p><a href="https://news.hubeidaily.net/pc/c_6232119.html">阅读当日的街头报道</a></div><div><div class="plot" id="weather"></div><small>2026 年 12 月，武汉附近格点。Open-Meteo 模式重建，非站点实测。</small></div></div>
+<div class="block"><h3 id="past2">天冷以后，人们在聊什么？</h3><p>把镜头转向 2024 年 12 月的一场论坛讨论。有人把舒适定在 20℃，有人先想到了电费。蓝色词组记录过冬环境与冷感，红色词组记录取暖与热感。点选词语，查看它出现在哪几天。</p>
+<div class="split"><div><div id="clouds"></div><blockquote id="quote"></blockquote></div><div><div id="talk" class="plot"></div><small id="talkNote"></small></div></div>
+<details><summary>查看词频、讨论量和同期天气</summary><div class="split"><div class="plot" id="wordBars"></div><div class="plot" id="talkScatter"></div></div><p>仅将同日全国气温作为背景。发帖人所在地未知，四个日期不能用于判断降温是否引发讨论。<a href="https://www.v2ex.com/t/1097551">查看原帖</a></p></details></div>
+<div class="block"><h3 id="past3">三天降了 20.2℃，放进历史里看呢？</h3><div class="split"><div class="plot" id="history"></div><div><p id="historyNote"></p><div id="archives"></div><div id="archiveLine" class="plot short"></div><small>历史为武汉天河站 1991 至 2024 年 12 月，两端均有记录的三日间隔。近期曲线与站点资料口径不同，仅对照量级。</small></div></div></div>
+<div class="block"><h3 id="past4">走出这半个月，看看一百多个冬天</h3><p>每条色带代表一个冬季。先看全球，再比较中国各地。红色代表偏暖，蓝色代表偏冷。</p><div id="world" class="plot short"></div><div id="globalStrip"></div><small>全球冬季按结束年排列，1881 至 2026 年。NASA GISTEMP，基准期为 1951 至 1980 年。</small>
+<div class="controls"><select aria-label="气温地区" data-region></select><select id="period" aria-label="时段"><option>整个冬季</option><option>12 月</option><option>1 月</option><option>2 月</option></select></div>
+<div class="split"><div id="warming"></div><div><h4 id="climateTitle"></h4><div id="climate" class="plot"></div><div class="plot short" id="national"></div><p id="climateNote"></p></div></div>
+<div class="mini" id="months"></div>
+<details><summary>展开各地气候条纹，点选地区进行对照</summary><small>从左到右为 2000/01 至 2024/25。红暖蓝冷，距平绝对值达到 3℃ 时色阶饱和。</small><div id="stripes"></div></details></div>
+<p class="bridge">一条色带只留下一个平均值。把它展开成每天的温度，会看到怎样的冬天？</p></section>
 <section id="see" class="chapter wrap"><h2><span>02</span>见冬</h2>
-<div class="pair"><div><h3>哪里的冷暖转换更频繁？</h3><p>当日气温偏离常年同期至少一个标准差，又在 5 天内达到相反的异常阈值，就记为一次格点急转。</p>
-<label>地图指标 <select id="metric"><option>急转频次</option><option>平均温差</option><option>转换时长</option><option>转换速度</option><option>气温距平</option></select></label>
-<label>冬季 <output id="yr"></output><input type="range" min="0" max="24" value="24" id="winter"></label>
-<p id="mapNote"></p></div><div><div id="atlas"></div><div id="legend"></div></div></div>
-<details open><summary>均温相近的两个冬季，气温起伏有多大？</summary><label>城市代表格点 <select id="city"></select></label><div id="compare"></div><p id="compareNote"></p></details>
-<details><summary>逐日急转日历</summary><div id="calendar"></div><p>按上述城市代表格点记录。蓝色表示暖转冷，红色表示冷转暖，标记落在转换完成日。空白表示当天没有识别到急转，灰色表示无此日期或缺测。</p></details></section>
-<section id="why" class="chapter wrap"><h2><span>03</span>解冬</h2><div class="pair"><div><h3>太平洋的冷暖，和家乡的冬天有什么联系？</h3><p>按赤道太平洋的相对海温指数 RONI，把 25 个冬季分成三组。每个冬季算一个样本，组间差异只能提示关联。</p><label>比较地区 <select id="ensoRegion"></select></label><label>指标 <select id="ensoMetric"><option>气温距平</option><option>急转频次</option><option>平均温差</option><option>转换时长</option><option>转换速度</option></select></label></div>
-<div><h3>冬季 RONI 指数</h3><div id="roni"></div><div id="phase"></div></div></div>
-<details><summary>各地在三种位相下的冬季均值</summary><div id="matrix"></div></details></section>
-<section id="act" class="chapter wrap"><h2><span>04</span>应冬</h2><div class="pair"><div><h3>急转频繁的地方，暴露人次也多吗？</h3><p>用固定的 2020 年人口分布，乘以每个格点的急转次数。同一个人经历多次急转会重复计入。</p>
-<label>冬季 <select id="exYear"></select></label><label>查看 <select id="layer"><option>危险性与暴露</option><option>人口暴露</option><option>气候危险性</option><option>格点人口</option></select></label><p id="exNote"></p></div><div><div id="exMap"></div><div id="exKey"></div></div></div>
-<details><summary>查看我的家乡冬季档案</summary><label>地区 <select id="local"></select></label><p id="profile"></p><a id="save" download="知冬.csv">下载地区历年数据</a></details></section>
-<section id="sources" class="chapter wrap"><h2>数据与方法</h2>
+<div class="guideLinks"><a href="#see1">两冬对比</a><a href="#see2">识别实验</a><a href="#see3">急转地图</a><a href="#see4">过程回放</a><a href="#see5">气候图鉴</a></div><h3 id="see1">均温相近，日子却过得不同</h3><div class="controls"><select id="city" aria-label="代表城市"></select></div><div id="compare"></div><p id="compareNote"></p>
+<div class="block"><h3 id="see2">给一次冷暖急转划出起点和终点</h3><p>越过上方虚线记为暖异常，落到下方虚线记为冷异常。改变允许的间隔，观察哪些转换被计入。</p>
+<div class="controls"><select data-year aria-label="示例冬季"></select><select id="gap" aria-label="转换窗口"><option>3 天内</option><option selected>5 天内</option><option>7 天内</option></select></div>
+<div class="plot" id="demo"></div><div class="facts" id="eventFacts"></div>
+<details><summary>展开城市逐日急转日历</summary><div id="calendar"></div><small>按上方城市和窗口识别。蓝色为暖转冷，红色为冷转暖，灰色为缺测或不存在的日期。点选任一行回看那个冬季。</small></details></div>
+<div class="block"><h3 id="see3">哪里的冬天更善变？</h3><p>点地图选地区，点右侧的柱条定位到地图。拖动年份，追踪同一片区域的变化。</p>
+<div class="controls"><select data-region aria-label="急转区域"></select><select id="metric" aria-label="急转指标"><option>急转频次</option><option>平均温差</option><option>转换时长</option><option>转换速度</option><option>气温距平</option><option>暖转冷</option><option>冷转暖</option></select><select id="span" aria-label="统计范围"><option>单个冬季</option><option>25 冬平均</option><option>每十年趋势</option></select></div>
+<div class="split"><div><div id="atlas"></div><div class="controls"><button id="play">播放</button><input id="winter" aria-label="冬季时间轴" type="range" min="0" max="24" value="24"><output id="yr"></output></div></div><div><h4 id="rankTitle"></h4><div class="plot tall" id="rank"></div></div></div>
+<h4 id="trendTitle"></h4><div class="plot" id="trend"></div><small id="trendNote"></small>
+<div class="split"><div><h4>急转方向与次数</h4><div class="plot" id="directions"></div></div><div><h4>一次急转的跨度</h4><select id="distribution" aria-label="事件分布"><option>绝对温差</option><option>标准化异常差</option><option>间隔天数</option></select><div class="plot" id="boxes"></div></div></div>
+<div class="split"><div><h4>偏暖的冬天还有多少冷异常日？</h4><div class="plot" id="coldDays"></div></div><div><h4>急转集中在哪个月？</h4><div class="plot" id="monthBars"></div></div></div></div>
+<div class="block"><h3 id="see4">沿着那次降温，追踪冷暖交界</h3><p>回到 2023 年 12 月。拖动日期看距平如何移动，点选地图读取当地的逐日曲线。</p>
+<div class="split"><div><div id="replay"></div><div class="controls"><button id="step">回放</button><input aria-label="事件日期" type="range" id="frame" min="0" max="12" value="9"><output id="day"></output></div></div><div><h4 id="frameTitle"></h4><div class="plot" id="trace"></div></div></div>
+<h4>同一冬季，各地的冷暖节奏</h4><select data-year aria-label="波形冬季"></select><div id="rhythm"></div><div id="waves"></div></div>
+<div class="block"><h3 id="see5">升温快的地方，急转也在增加吗？</h3><p>每个点是一个地区。横轴看气温趋势或历史频次，纵轴看急转频次趋势。点选散点，查看下方的地区指纹。</p><div class="controls"><select id="quadMode" aria-label="对照横轴"><option>升温与急转（区间检验）</option><option>高发与增长</option><option>仅看趋势方向</option></select><select data-region aria-label="象限地区"></select></div>
+<p id="typeCount"></p><div class="split"><div id="types"></div><div class="plot tall" id="quadrant"></div></div><p id="quadNote"></p>
+<div class="split"><div><h4>地区气候指纹</h4><div class="plot" id="radar"></div><small>五条轴均为在 32 个地区中的百分位，越靠外表示该数值越大。</small></div><div><h4>十城代表格点对照</h4><div class="plot" id="cities"></div><small id="cityNote"></small></div></div></div>
+<p class="bridge">地方差异之外，有些冬季许多地区一起偏暖。把目光移到太平洋，看看这些年份还有什么共同点。</p></section>
+<section id="why" class="chapter wrap"><h2><span>03</span>解冬</h2>
+<div class="guideLinks"><a href="#why1">时间尺度</a><a href="#why2">位相对比</a><a href="#why3">回归分析</a></div><h3 id="why1">把几十年、几年和几天放在一起</h3><div class="controls"><select data-region aria-label="海温对照地区"></select><select data-year aria-label="对照冬季"></select></div>
+<div class="duo"><div><p id="scaleText"></p><div id="ocean"></div><small>赤道太平洋示意。暖色为偏暖，蓝色为偏冷。箭头示意典型信风强弱，实际环流还受其他因素影响。</small></div><div><div class="plot short" id="long"></div><div class="plot short" id="roni"></div><div class="plot short" id="few"></div></div></div>
+<div class="block"><h3 id="why2">按海温分成三组，差异在哪里？</h3><div class="controls"><select id="ensoMetric" aria-label="海温分组指标"></select><select data-region aria-label="分组区域"></select></div>
+<div id="phases" class="mini"></div><div class="split"><div><h4>各地的位相响应</h4><div id="matrix"></div></div><div><h4 id="groupTitle"></h4><div class="plot" id="group"></div><div id="violin"></div><div class="plot" id="groupDir"></div><small>箱线表示最小值、四分位数、中位数和最大值。散点为单个冬季，点选可切换对应年份。小提琴图显示各组分布，样本少时形状受平滑参数影响。</small></div></div></div>
+<div class="block"><h3 id="why3">扣除时间趋势，联系还在吗？</h3><div class="split"><div id="relation"></div><div><div class="plot" id="residual"></div><p id="coefficient"></p></div></div><details><summary>比较各地区回归系数与 95% 区间</summary><div id="intervals"></div></details></div>
+<p class="bridge">海温帮助我们比较不同年份。要了解同一次急转可能遇上多少人，还得看看人住在哪里。</p></section>
+<section id="act" class="chapter wrap"><h2><span>04</span>应冬</h2><div class="guideLinks"><a href="#act1">生活影响</a><a href="#act2">暴露地图</a><a href="#act3">历史观察站</a><a href="#hometown">家乡海报</a></div><h3 id="act1">温度一变，生活中的什么跟着变？</h3><div id="impacts"></div>
+<div class="block"><h3 id="act2">气温变得急，暴露人次就一定多吗？</h3><p>让每个冬季都遇上同一份 2020 年人口分布，观察哪里急转剧烈，哪里有更多人反复经历急转。</p>
+<div class="controls"><select data-region aria-label="暴露区域"></select><select data-year aria-label="暴露冬季"></select><select id="layer" aria-label="暴露地图"><option>危险性与暴露</option><option>潜在暴露人次</option><option>气候危险性</option><option>人口密度</option><option>危险性趋势</option></select></div>
+<div class="split"><div id="exMap"></div><div><div class="plot tall" id="exScatter"></div><p id="exNote"></p></div></div>
+<div class="split"><div><h4>地区累积与人均暴露</h4><div class="plot" id="exTrend"></div></div><div><h4>危险性由什么构成？</h4><div class="plot" id="decompose"></div></div></div>
+<div class="split"><div><h4>危险性随冬季的变化</h4><div class="plot" id="hazHistory"></div></div><div><h4>人均暴露的地区差异</h4><div class="plot" id="perCap"></div></div></div><h4>调整窗口和权重，结果有多敏感？</h4><div class="plot short" id="sensitivity"></div><small>图中为选定地区当冬危险性。均衡方案三项等权，偏重方案为 60%、20%、20%。</small></div>
+<div class="block"><h3 id="act3">暖过之后，几天内会转冷？</h3><select data-region aria-label="历史观察站地区"></select><p>由左到右为 12 月、1 月和 2 月，按急转完成日排列。选一行可切换海报冬季。</p><div id="riskCalendar"></div><p id="riskNote"></p>
+<div class="split"><div class="plot" id="risk"></div><div id="probability"></div><div><p id="riskText"></p><div id="sample"></div></div></div>
+<h4>寻找一次相似的急转</h4><div class="controls"><select id="analogCity" aria-label="相似事件城市"></select><select id="analog" aria-label="历史急转"></select></div><div class="plot" id="similar"></div><small id="percentile"></small></div>
+<div class="block"><h3 id="hometown">带走一张家乡的冬季图谱</h3><div class="duo"><div><p>从一开始的武汉，回到你熟悉的地方。选择家乡和冬季，看看它在全国气候图谱中的位置。</p><div class="controls"><select data-region aria-label="海报地区"></select><select data-year aria-label="海报冬季"></select></div><p id="profile"></p><button class="primary" id="posterSave">保存海报 PNG</button> <a id="save" download="知冬.csv">下载历年数据</a></div><canvas id="poster" width="1080" height="1440" aria-label="家乡冬季图谱海报"></canvas></div></div></section><section id="sources" class="chapter wrap"><h2>数据与方法</h2><p>逐日气温 → 同期距平 → 标准化异常 → 识别格点急转 → 面积加权与人口匹配</p>
+<details><summary>趋势、统计区间和历史观察站</summary><p>研究期为 2000/01 至 2024/25 冬季，每冬一个样本。趋势为最小二乘斜率乘十，区间采用常规双侧 95% t 区间。海温回归同时控制年份，残差图两轴均去线性趋势。未校正自相关、多重比较，结果仅供探索。趋势至少需要 20 个有效冬季。无事件时，强度和时长缺失。</p><p>急转以最近同向异常日为起点，跨月按结束日计数。暖过程从非暖日后首次达到正一标准差开始。分母只计冬内后续窗口完整的格点起点，分子为窗口内至少一次达到负一标准差的起点。对照组使用所有具备完整后续窗口的格点日。不同格点可能受同一过程影响。</p></details>
+<details><summary>生活样本与文献</summary><p>2026 年 12 月 16 日采集 V2EX 主题 1097551，匿名去重后 86 条。预设词表按含词回复数计，同一回复可命中多个词。只呈现这一讨论的生活话题。</p><p><a href="https://doi.org/10.1088/1748-9326/ab5c99">中国冬季气温急转研究</a>　<a href="https://doi.org/10.1088/1748-9326/ad9c9a">2023 年 12 月案例</a>　<a href="https://doi.org/10.1038/s43247-025-03066-7">体感温度急转与人口暴露</a></p></details>
 <details open><summary>气温与空间范围</summary><p>首页为 <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo</a> 武汉附近格点的历史模式重建。圆点标记每日最高温，线下纹理仅作装饰。全球条纹来自 <a href="https://data.giss.nasa.gov/gistemp/">NASA GISTEMP</a>，按月天数加权。</p><p><a href="https://psl.noaa.gov/data/gridded/data.cpc.globaltemp.html">NOAA CPC</a> 逐日最高与最低温的均值近似日均温，保留原始日期。冬季从 12 月到次年 2 月。采用 0.5° 格点和原项目 geoBoundaries 研究掩膜。香港参考覆盖不足，澳门无格点中心。图中仅呈现研究样本。</p></details>
 <details><summary>急转、气温距平与海温位相</summary><p>距平是气温与同期参考均温的差。逐日距平除以参考标准差后，以正负 1 为阈值。同向异常更新起点，缺测中断，急转不跨冬季。每冬有效日须达到 90%，区域有效面积须达到 50%。区域频次按纬度余弦加权，强度、时长和速度按格点事件平均。无事件时后面三项留空。</p><p>位相沿用 <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/">NOAA CPC 官方标记</a>，采用连续五个重叠季节规则。组均值未控制长期趋势，样本数随指标有效值变化。</p></details>
-<details><summary>危险性与人口暴露怎样计算？</summary><p>每冬各格点的频次、平均绝对温差、平均速度分别除以 6 次、15℃、6℃/天，上限取 1，再等权平均。以上为初版探索性尺度，尚未做敏感性检验。无事件记为零，缺测留空。双色图以指数 0.5、暴露 100 万人次分组。</p><p><a href="https://worldpop.arcgis.com/arcgis/rest/services/WorldPop_Total_Population_1km/ImageServer">WorldPop 2020</a> 人口按像元中心汇总到气象格点，只统计有效覆盖区。暴露为潜在人次，不能据此估算实际受灾人数或发布预警。</p></details></section>
-</main><footer class="wrap"><strong>知冬</strong><a href="#home">回到首页</a></footer><script src="data.js"></script><script src="app.js"></script></body></html>
+<details><summary>危险性与人口暴露怎样计算？</summary><p>每冬各格点的频次、平均绝对温差、平均速度分别除以 6 次、15℃、6℃/天，上限取 1，再等权平均。以上为探索性尺度。敏感性图比较转换窗口与三项权重，未改变归一化尺度。无事件记为零，缺测留空。双色图以指数 0.5、暴露 100 万人次分组。</p><p><a href="https://worldpop.arcgis.com/arcgis/rest/services/WorldPop_Total_Population_1km/ImageServer">WorldPop 2020</a> 人口按像元中心汇总到气象格点，只统计有效覆盖区。暴露为潜在人次，不能据此估算实际受灾人数或发布预警。</p></details></section>
+</main><footer class="wrap"><strong>知冬</strong><a href="#home">回到首页</a></footer><script src="data.js"></script><script src="vendor/echarts.min.js"></script><script src="research.js"></script><script src="app.js"></script><script src="atlas.js"></script><script src="chapters.js"></script></body></html>

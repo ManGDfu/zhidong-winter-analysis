@@ -1,0 +1,4 @@
+node_modules/
+.hallmark/
+__pycache__/
+

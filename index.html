@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="从武汉的一次冷暖急转出发，探索中国25个冬季的气温变化、海洋信号与人口暴露。"><title>知冬 ｜ 平均气温之外的中国冬季气候图谱</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#past">跳到正文</a>
+<header><div class="wrap"><a class="brand" href="#home"><svg width="34" height="34" viewBox="-20 -20 40 40" aria-hidden="true"><defs><path id="arm" d="M0 0V-19 M-6-13L0-8 6-13 M-4-6L0-3 4-6" stroke="currentColor" fill="none" stroke-width="1.6"/></defs><use href="#arm"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></svg>知冬</a>
+<nav aria-label="章节"><a href="#home" aria-current="location">首页</a><a href="#past">历冬</a><a href="#see">见冬</a><a href="#why">解冬</a><a href="#act">应冬</a></nav>
+<a class="method" href="#sources"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21"/></svg>数据与方法</a></div></header>
+<main id="home">
+<section class="hero"><div class="intro"><h1>知冬</h1><p>平均气温之外的中国冬季气候图谱</p>
+<a class="start" href="#past">开始探索<svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2V18M3 11L10 18 17 11"/></svg></a></div>
+<div class="wave" id="wave" tabindex="0" role="slider" aria-label="武汉逐日最高气温" aria-valuemin="1" aria-valuemax="15" aria-valuenow="5"></div><noscript>武汉 12 月 5 日最高气温 25.1℃，8 日为 4.9℃。交互图表需要启用 JavaScript。</noscript>
+<div class="foot wrap"><span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22S4 14 4 9A8 8 0 1 1 20 9Q20 14 12 22Z"/><circle cx="12" cy="9" r="2.6"/></svg>武汉，2026 年 12 月 1 至 15 日</span><span>逐日最高气温（℃）<small>Open-Meteo 模式重建</small></span></div>
+</section>
+
+<section id="past" class="chapter wrap">
+<h2><span>01</span>历冬</h2>
+<div class="pair"><div><h3>从短袖到羽绒服，只有几天？</h3><p>武汉的模式重建显示，12 月 5 日至 8 日，日最高气温下降了 20.2℃。把时间拉长到 25 个冬季，看看你的家乡经历了怎样的冷暖变化。</p>
+<label>选择地区 <select id="region"></select></label><label>时段 <select id="period"><option>整个冬季</option><option>12 月</option><option>1 月</option><option>2 月</option></select></label></div>
+<div><h3 id="climateTitle">冬季气温距平</h3><div id="climate"></div><p id="climateNote"></p></div></div>
+<details><summary>把中国冬季放进全球气候条纹中</summary><div id="stripes"></div><p>全球序列以 1951 至 1980 年为基准。中国各地以 1991 至 2020 年为基准，颜色深浅仅在同一基准内比较。</p></details>
+</section>
+<section id="see" class="chapter wrap"><h2><span>02</span>见冬</h2>
+<div class="pair"><div><h3>哪里的冷暖转换更频繁？</h3><p>当日气温偏离常年同期至少一个标准差，又在 5 天内达到相反的异常阈值，就记为一次格点急转。</p>
+<label>地图指标 <select id="metric"><option>急转频次</option><option>平均温差</option><option>转换时长</option><option>转换速度</option><option>气温距平</option></select></label>
+<label>冬季 <output id="yr"></output><input type="range" min="0" max="24" value="24" id="winter"></label>
+<p id="mapNote"></p></div><div><div id="atlas"></div><div id="legend"></div></div></div>
+<details open><summary>均温相近的两个冬季，气温起伏有多大？</summary><label>城市代表格点 <select id="city"></select></label><div id="compare"></div><p id="compareNote"></p></details>
+<details><summary>逐日急转日历</summary><div id="calendar"></div><p>按上述城市代表格点记录。蓝色表示暖转冷，红色表示冷转暖，标记落在转换完成日。空白表示当天没有识别到急转，灰色表示无此日期或缺测。</p></details></section>
+<section id="why" class="chapter wrap"><h2><span>03</span>解冬</h2><div class="pair"><div><h3>太平洋的冷暖，和家乡的冬天有什么联系？</h3><p>按赤道太平洋的相对海温指数 RONI，把 25 个冬季分成三组。每个冬季算一个样本，组间差异只能提示关联。</p><label>比较地区 <select id="ensoRegion"></select></label><label>指标 <select id="ensoMetric"><option>气温距平</option><option>急转频次</option><option>平均温差</option><option>转换时长</option><option>转换速度</option></select></label></div>
+<div><h3>冬季 RONI 指数</h3><div id="roni"></div><div id="phase"></div></div></div>
+<details><summary>各地在三种位相下的冬季均值</summary><div id="matrix"></div></details></section>
+<section id="act" class="chapter wrap"><h2><span>04</span>应冬</h2><div class="pair"><div><h3>急转频繁的地方，暴露人次也多吗？</h3><p>用固定的 2020 年人口分布，乘以每个格点的急转次数。同一个人经历多次急转会重复计入。</p>
+<label>冬季 <select id="exYear"></select></label><label>查看 <select id="layer"><option>危险性与暴露</option><option>人口暴露</option><option>气候危险性</option><option>格点人口</option></select></label><p id="exNote"></p></div><div><div id="exMap"></div><div id="exKey"></div></div></div>
+<details><summary>查看我的家乡冬季档案</summary><label>地区 <select id="local"></select></label><p id="profile"></p><a id="save" download="知冬.csv">下载地区历年数据</a></details></section>
+<section id="sources" class="chapter wrap"><h2>数据与方法</h2>
+<details open><summary>气温与空间范围</summary><p>首页为 <a href="https://open-meteo.com/en/docs/historical-weather-api">Open-Meteo</a> 武汉附近格点的历史模式重建。圆点标记每日最高温，线下纹理仅作装饰。全球条纹来自 <a href="https://data.giss.nasa.gov/gistemp/">NASA GISTEMP</a>，按月天数加权。</p><p><a href="https://psl.noaa.gov/data/gridded/data.cpc.globaltemp.html">NOAA CPC</a> 逐日最高与最低温的均值近似日均温，保留原始日期。冬季从 12 月到次年 2 月。采用 0.5° 格点和原项目 geoBoundaries 研究掩膜。香港参考覆盖不足，澳门无格点中心。图中仅呈现研究样本。</p></details>
+<details><summary>急转、气温距平与海温位相</summary><p>距平是气温与同期参考均温的差。逐日距平除以参考标准差后，以正负 1 为阈值。同向异常更新起点，缺测中断，急转不跨冬季。每冬有效日须达到 90%，区域有效面积须达到 50%。区域频次按纬度余弦加权，强度、时长和速度按格点事件平均。无事件时后面三项留空。</p><p>位相沿用 <a href="https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/">NOAA CPC 官方标记</a>，采用连续五个重叠季节规则。组均值未控制长期趋势，样本数随指标有效值变化。</p></details>
+<details><summary>危险性与人口暴露怎样计算？</summary><p>每冬各格点的频次、平均绝对温差、平均速度分别除以 6 次、15℃、6℃/天，上限取 1，再等权平均。以上为初版探索性尺度，尚未做敏感性检验。无事件记为零，缺测留空。双色图以指数 0.5、暴露 100 万人次分组。</p><p><a href="https://worldpop.arcgis.com/arcgis/rest/services/WorldPop_Total_Population_1km/ImageServer">WorldPop 2020</a> 人口按像元中心汇总到气象格点，只统计有效覆盖区。暴露为潜在人次，不能据此估算实际受灾人数或发布预警。</p></details></section>
+</main><footer class="wrap"><strong>知冬</strong><a href="#home">回到首页</a></footer><script src="data.js"></script><script src="app.js"></script></body></html>

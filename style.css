@@ -1,0 +1,104 @@
+/* Hallmark · shape: Workbench · genre: editorial · theme: Specimen (deal 1/3, seed chinese-winter-climate-atlas-40e8·5c2545c0·2026-12-16·r0) · job: listen · draw: 1d894a
+ * hero: Corridor · nav: masthead · footer: index columns · imagery: the product · signature: Wuhan December temperature ribbon
+ * axes: light/high-contrast-serif/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: E, mark the reconstructed days directly */
+/* Hallmark · waive 80 · labelled temperature chart · 武汉逐日最高气温 is the primary data visualization with a decorative contour fill */
+/* Hallmark · waive 82 · 3839 measured cells and 91 calendar days · 气象格点 and 逐日急转日历 require one mark per coordinate or date to preserve their location */
+/* Hallmark · waive 71 · section padding 120px exceeds heading gap · 历冬 and 见冬 are separated by full width section rules and symmetric padding outside headings */
+@import url("./tokens.css");
+@import url("./base.css");
+:root{--color-paper:#f6f7f5;--color-ink:#142f48;--color-muted:#506378;--color-accent:#265986;--rule:#c7d1d6;--hot:#be432c;--cold:#14588c;--coral:#e96644;--ice:#edf2f5;--font-display:"Songti SC","STSong","SimSun","Noto Serif CJK SC",serif;--font-body:"Segoe UI","Microsoft YaHei",sans-serif;--tracking-display:normal;--display-weight:700;--num:Georgia,serif}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+.wrap{width:min(89%,1340px);margin:auto}
+.skip{position:absolute;transform:translateY(-150%);z-index:9;background:var(--color-paper)}
+.skip:focus{transform:none}
+header{position:sticky;top:0;z-index:5;background:var(--color-paper);border-bottom:1px solid var(--rule)}
+header .wrap,.brand,nav,.method,.foot,.foot span,.start{display:flex;align-items:center}
+header .wrap,.foot{justify-content:space-between}
+header .wrap{height:76px}
+.brand{font:700 27px var(--font-display);gap:var(--space-sm)}
+nav{gap:clamp(32px,4vw,68px);height:100%}
+header a,.start{text-decoration:none}
+nav a{position:relative;line-height:44px}
+nav [aria-current]::after{content:"";position:absolute;inset:auto 20% 0;height:2px;background:var(--coral)}
+.method,.foot span{gap:var(--space-xs);font-size:14px}
+a:hover{color:var(--hot)}
+.hero{height:clamp(638px,calc(100svh - 77px),980px);position:relative;isolation:isolate}
+.intro{text-align:center;padding-top:clamp(44px,8vh,104px);position:relative;z-index:2;pointer-events:none}
+h1{font-size:clamp(106px,17vh,185px);width:fit-content;margin:auto;position:relative;line-height:1.16}
+h1:after{content:"";position:absolute;width:.19em;aspect-ratio:1;border-radius:50%;background:var(--coral);right:-.22em;top:.08em}
+.intro p{margin:var(--space-md) auto var(--space-lg);font:500 clamp(19px,1.8vw,29px)/1.5 var(--font-display)}
+.start{pointer-events:auto;justify-content:center;gap:20px;width:156px;margin:auto;height:48px;background:var(--color-ink);color:var(--color-paper);border-radius:30px;font-size:15px}
+.start:hover{background:var(--cold);color:var(--color-paper)}
+.wave{position:absolute;inset:38% 0 64px;overflow:clip}
+.wave svg{width:100%;height:100%}
+.foot{position:absolute;inset:auto 0 0;height:64px;color:var(--color-muted)}
+small{font-size:13px}
+.wave label{position:absolute;transform:translate(-50%,-116%);color:var(--cold);font-size:14px;text-align:center;white-space:nowrap}
+.wave b{display:block;font:normal clamp(28px,3.3vw,54px) var(--num)}
+.wave .warm{color:var(--hot)}
+@media(max-width:760px){
+header .wrap{height:94px;flex-wrap:wrap}
+nav{order:3;width:100%;height:40px;justify-content:space-between;gap:0;font-size:15px}
+nav a{line-height:38px}
+.brand{font-size:23px}
+html{scroll-padding-top:95px}
+.hero{height:clamp(600px,calc(100svh - 95px),840px)}
+.foot{display:grid;padding:var(--space-sm) 0;height:78px}
+.foot span,.foot small{font-size:12px}
+.wave{inset:43% 0 78px}
+.wave label{font-size:12px}
+h1{font-size:96px}
+.intro{padding-top:52px}
+}
+
+a:active,button:active{opacity:.72}
+
+:root{--red:#b53623;--blue:#135584;--violet:#a66b96;--pale:#d2dfeb}
+.chapter,footer{border-top:1px solid var(--rule);padding-block:var(--section-gap-s)}
+h2{font-size:clamp(42px,5vw,72px);margin-bottom:var(--space-2xl)}
+h2>span{font:normal .56em var(--num);margin-right:var(--space-lg)}
+.pair{display:grid;grid-template-columns:minmax(0, .65fr) minmax(0,1fr);gap:var(--space-2xl);align-items:center;margin-bottom:var(--space-xl)}
+h3{font-size:clamp(24px,2.4vw,38px);line-height:1.4}
+.chapter p{color:var(--color-muted);margin-block:var(--space-lg);line-height:1.95}
+label:not(.wave label){display:flex;align-items:center;gap:var(--space-md);margin-block:var(--space-md);flex-wrap:wrap}
+select,summary{cursor:pointer;color:var(--color-ink)}
+select{padding:var(--space-xs);background:transparent;border:0;border-bottom:1px solid var(--color-muted)}
+input{width:100%;accent-color:var(--cold)}
+details{border-top:1px solid var(--rule);padding-block:var(--space-lg)}
+summary{font-size:19px;font-weight:500}
+summary:hover,#save:hover,select:hover{color:var(--hot)}
+#save{text-decoration:underline;cursor:pointer}
+.bars{display:flex;gap:var(--space-2xs);height:210px;position:relative;margin-top:var(--space-lg)}
+.bars:before{content:"";position:absolute;inset:50% 0 auto;border-top:1px solid var(--color-muted)}
+.bars button{position:relative;border:none;flex:1;background:none;padding:0;cursor:crosshair}
+.bars i{position:absolute;inset-inline:0;background:var(--hot);pointer-events:none}
+.bars button:hover,.bars button:focus{background:var(--pale)}
+.bars button:focus:after{content:attr(data-tip);position:absolute;top:0;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--color-paper);z-index:2}
+.ends,footer,#legend,#exKey,#exKey span{display:flex;justify-content:space-between;align-items:center;gap:var(--space-xs);font-size:14px}
+#legend,#exKey{margin-top:var(--space-lg);flex-wrap:wrap}
+#legend i,#exKey>i{height:10px;flex:1}
+.diverge{background:linear-gradient(to right,var(--blue),var(--color-paper),var(--red))}
+#exKey span i{width:14px;height:14px}
+#tip{position:fixed;z-index:8;pointer-events:none;background:var(--color-ink);color:var(--color-paper);padding:var(--space-xs) var(--space-sm);font-size:14px}
+.stripe{display:flex;min-height:22px;font-size:13px;border-bottom:1px solid var(--color-paper)}
+.stripe span{width:9em}
+.stripe i{flex:1}
+.stripe i:hover,rect:hover{outline:1px solid var(--color-ink)}
+.tableRow{display:grid;grid-template-columns:1.3fr repeat(3,1fr);padding-block:var(--space-sm);border-bottom:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.tableRow span:not(:first-child){text-align:right}
+.tableRow small{display:block}
+#stripes,#matrix,#calendar,#phase{margin-top:var(--space-lg)}
+footer{padding-block:var(--space-xl)}
+footer strong{font:700 28px var(--font-display)}
+@media(max-width:900px){
+.pair{grid-template-columns:minmax(0,1fr);gap:var(--space-lg)}
+.tableRow{font-size:14px}
+.stripe span{width:6em;font-size:11px}
+.wave label:not(.warm){transform:translate(-6%,-145%)}
+h2{margin-bottom:var(--space-xl)}
+}
+@media print{header,.start,#tip{display:none}body{print-color-adjust:exact}.chapter{break-before:page;padding-block:var(--space-xl)}}
+:disabled{opacity:.5;cursor:not-allowed}
+.wave:focus-visible{outline-offset:-4px}
+@media(max-width:760px){.wave label:not(.warm){transform:translate(12%,-140%)}}

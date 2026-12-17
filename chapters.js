@@ -1,6 +1,8 @@
 // 历冬
 function weather(){
  const i=+$('date').value-1
+ window.followReport?.(i)
+ showHour(i)
  put('tempDay','12 月 '+(i+1)+' 日　'+D.wh[i]+'℃')
  put('tempStory','当日最低 '+R.min[i]+'℃。'+(i>=3?'和三天前相比，最高温变化 '+fmt(D.wh[i]-D.wh[i-3],1)+'℃。':'向右拖动，比较三天前后的最高温。'))
  chart('weather',[{...line('最高温 ℃',D.wh,red),markLine:{symbol:'none',data:[{xAxis:i}],label:{show:false}},markPoint:{symbolSize:42,data:[4,7].map(j=>({coord:[j,D.wh[j]],value:D.wh[j]}))}},line('最低温 ℃',R.min)],D.wh.map((_,j)=>j+1+' 日'),{yAxis:{...value(''),max:32}},p=>{$('date').value=p.dataIndex+1;weather()})
@@ -22,7 +24,7 @@ function opening(){
  weather();words()
  const values=R.past.map(d=>d[1]),bins=Array.from({length:Math.ceil(Math.max(20.2,...values))-Math.floor(Math.min(...values))+1},(_,i)=>Math.floor(Math.min(...values))+i)
  chart('history',[bar('窗口数量',bins.map(b=>values.filter(v=>Math.floor(v)===b).length)),{...line('20.2℃ 参考线',[],red),markLine:{symbol:'none',data:[{xAxis:bins.indexOf(20)}],label:{show:false}}}],bins.map(v=>v+'℃'))
- put('historyNote','在 '+values.length+' 个可比窗口里，有 '+values.filter(v=>v>=20.2).length+' 个窗口的降幅达到 20.2℃。横轴每格 1℃，负值表示升温。以下是降幅最大的三个窗口起点。')
+ put('historyNote','在 '+values.length+' 个天河站历史窗口里，有 '+values.filter(v=>v>=20.2).length+' 个窗口的降幅达到 20.2℃。横轴每格 1℃，负值表示升温。两种资料不能直接用于判定纪录。以下列出站点降幅最大的三个起点。')
  html('archives',[...R.past].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([d,v])=>'<div class="row">'+d+'<strong>下降 '+fmt(v,1)+'℃</strong></div>').join(''))
  chart('archiveLine',R.archive.map(([d,a],i)=>line(d,a,[blue,red,navy][i])),['起点','1 天后','2 天后','3 天后'])
  chart('world',[line('全球冬季距平 ℃',D.global.map(d=>d[1]),red)],D.global.map(d=>String(d[0])))
@@ -38,8 +40,7 @@ function climate(){
  put('climateNote',Y[winter]+' 距平 '+fmt(d[winter])+'℃。距平趋势每十年 '+interval(f)+' ℃。')
  if(!$('months').children.length)html('months',[12,1,2].map((m,i)=>'<div><h4>'+m+' 月均温趋势</h4><div id="month'+i+'"></div></div>').join(''))
  for(let i=0;i<3;i++)drawMap('month'+i,field(i+2),1.5,'℃/十年',true)
- html('stripes',keys.map(k=>stripe(nameOf(k),seriesOf(k,4,p).map((v,i)=>[2001+i,v]),3)).join(''))
- Array.from($('stripes').children).forEach((el,i)=>{el.onclick=e=>choose(keys[i],Math.max(0,Array.from(el.children).indexOf(e.target)-1));el.classList.toggle('selected',keys[i]===area)})
+ longRoll()
 }
 $('period').onchange=climate
 
@@ -57,6 +58,7 @@ function events(a,l){
  return out
 }
 function demo(){
+ cityFlow()
  compare()
  const a=D.cities[$('city').value][winter],ev=events(a,windowSize())
  const series={...line('标准化异常 σ',a.map(d=>d[1])),markLine:{symbol:'none',data:[{yAxis:1},{yAxis:-1}],lineStyle:{color:gray}},markArea:{data:ev.map(e=>[{xAxis:e.start,itemStyle:{color:e.dir<0?blue:red,opacity:.14}},{xAxis:e.end}])}}
@@ -82,6 +84,8 @@ function atlas(){
  put('yr',Y[winter]);$('winter').disabled=$('play').disabled=s!==0
  const order=provs.map(k=>({name:nameOf(k),value:round(stat(seriesOf(k,m))),key:k,itemStyle:{color:area===k?red:blue}})).filter(o=>o.value!=null).sort((a,b)=>b.value-a.value)
  put('rankTitle',nameOf(area)+'　'+metrics[m]+' '+fmt(stat(a))+' '+unit)
+ const pos=order.findIndex(o=>o.key===area)
+ put('rankRead',(s===0?Y[winter]:s===1?'25 冬平均':'每十年变化')+' · '+metrics[m]+'最高为'+order[0].name+'（'+fmt(order[0].value)+unit+'），最低为'+order.at(-1).name+'（'+fmt(order.at(-1).value)+unit+'）。'+(pos<0?'':nameOf(area)+'在 '+order.length+' 地中排第 '+(pos+1)+'。'))
  const start=Math.max(0,Math.min(order.length-10,order.findIndex(o=>o.key===area)-4))
  chart('rank',[{type:'bar',data:order,label:{show:true,position:'insideRight'},barMaxWidth:21}],[],{xAxis:value(''),yAxis:{...category(order.map(o=>o.name)),inverse:true},dataZoom:[{type:'slider',yAxisIndex:0,width:10,right:0,startValue:start,endValue:start+9,showDetail:false}],grid:{left:0,right:28,top:14,bottom:16,containLabel:true}},regionClick)
  put('trendTitle',nameOf(area)+'历年'+metrics[m]+'（'+units[m]+'）')
@@ -104,7 +108,7 @@ function dynamics(){
  distribution()
  dots('coldDays',a.map((v,i)=>point(Y[i],regions[area][1][i][1],v.cold,i,i===winter)),'距平 ℃','冷异常日数',p=>choose(area,p.data.key))
  chart('monthBars',[bar('25 冬平均次数',[2,3,4].map(p=>mean(seriesOf(area,0,p)))),bar(Y[winter],[2,3,4].map(p=>seriesOf(area,0,p)[winter]),red)],['12 月','1 月','2 月'])
- waves()
+ pulse();waves()
  html('rhythm',Array.from(new Set([area,'CN-HL','CN-HB','CN-GD','CN-XJ'])).map(k=>stripe(nameOf(k),R.region[k][winter].z.map((v,i)=>[i,v]),2).replace(/(\d+)年结束的冬季/g,(_,i)=>dateName(+i)).replaceAll('℃','σ')).join('')+'<small>从 12 月 1 日至冬末，每列一天。红暖蓝冷，深浅表示标准化异常幅度。</small>')
 }
 function replay(){
@@ -153,12 +157,12 @@ function quadrant(){
 }
 $('quadMode').onchange=quadrant
 // 解冬
-setupSelect($('ensoMetric'),[4,0,1,2,3,5,6].map(m=>[m,metrics[m]]),4,()=>enso())
+setupSelect($('ensoMetric'),[4,0,1,2,3,5,6].map(m=>[m,metrics[m]]),0,()=>enso())
 function enso(){
  const m=+$('ensoMetric').value,unit=units[m],r=regions[area],a=seriesOf(area,m),g=groups(a),p=phaseIndex(winter)
+ oceanLink(m);window.drawSea?.()
  const dotsY=Y.map((s,i)=>i===winter?'〔'+s+'〕':s)
  put('scaleText',Y[winter]+' 属于'+phaseNames[p]+'组。'+r[0]+'冬季距平 '+fmt(r[1][winter][1])+'℃。点选右侧年份，比较海温与当地逐日气温。')
- html('ocean','<div class="water p'+p+'"><span>西太平洋</span><strong>'+['弱信风','常态信风','强信风'][p]+'</strong><span>东太平洋</span></div>')
  const mark={symbol:'none',label:{show:false},data:[{xAxis:winter}]}
  chart('long',[{...line('冬季距平 ℃',seriesOf(area,4)),markLine:mark}],dotsY,{title:{text:'25 冬气温距平（℃）',textStyle:{fontSize:14,color:gray}}},yearClick)
  chart('roni',[{...bar('RONI',regions.CN[1].map(d=>d[6])),itemStyle:{color:o=>[red,gray,blue][phaseIndex(o.dataIndex)]},markLine:mark}],dotsY,{title:{text:'太平洋 RONI 指数（℃）',textStyle:{fontSize:14,color:gray}}},yearClick)
@@ -232,7 +236,7 @@ function risk(){
  probabilityMatrix()
  const data=R.risk[area],ratio=(d,i)=>d[i+1]?100*d[i]/d[i+1]:null
  chart('risk',[bar('暖过程后 %',data.map(d=>ratio(d,0)),red),bar('所有起点 %',data.map(d=>ratio(d,2)))],['3 天内','5 天内','7 天内'])
- put('riskText','每个格点从连续暖异常的第一天算起。下表为转冷起点数 / 有效起点数，不能作为天气预报概率。')
+ put('riskText',nameOf(area)+'暖过程起点后 5 天内转冷的比例为 '+fmt(ratio(data[1],0),1)+'%，全部有效起点为 '+fmt(ratio(data[1],2),1)+'%。每个格点从连续暖异常的第一天算起。下表为转冷起点数 / 有效起点数，不能作为天气预报概率。')
  html('sample',data.map((d,i)=>'<div class="row">'+(3+i*2)+' 天　'+fmt(ratio(d,0),1)+'%<span>'+d[0]+' / '+d[1]+'　对照 '+d[2]+' / '+d[3]+'</span></div>').join(''))
 }
 function analogs(){
@@ -275,9 +279,11 @@ function poster(){
  ruleAt(125)
  text(nameOf(k),66,265,Math.min(92,580/nameOf(k).length),navy,'SimSun')
  text('冬季均温',72,360,32,gray)
- text(fmt(d[0],1)+'°C',68,484,124,d[1]>0?red:blue,'Georgia')
+ text(fmt(d[0],1)+'°C',68,484,Math.min(117,525/(fmt(d[0],1).length+2)),d[1]>0?red:blue,'Georgia')
  text('较常年 '+(d[1]>=0?'偏暖 ':'偏冷 ')+fmt(Math.abs(d[1]))+'℃',72,553,33)
- gridIds.forEach(j=>{const [x,y]=D.grid[j];fill(580+(x-73.75)*6.95,208+(53.75-y)*8.6,3.6,4.4,k==='CN'||R.owner[j]===k?blue:rule)})
+ gridIds.forEach(j=>{const [x,y]=D.grid[j];fill(445+(x-73.75)*2.95,333+(53.75-y)*3.9,1.6,2.1,k==='CN'||R.owner[j]===k?blue:rule)})
+ crystal(ctx,k,i,818,355,180)
+ text('冬季指纹  /  六项地区分位',662,575,24,gray)
  ruleAt(608)
  text('这个冬天的每一天',68,682,40,navy,'SimSun')
  text('标准化异常  /  红暖蓝冷',677,680,26,gray)
@@ -301,9 +307,9 @@ $('posterSave').onclick=()=>{
  link.href=$('poster').toDataURL('image/png');link.click()
 }
 function refresh(){
- climate();demo();atlas();dynamics();replay();quadrant();enso();applyMap();risk();poster()
+ climate();demo();atlas();dynamics();replay();quadrant();enso();applyMap();risk();poster();portraits();communities();twins()
 }
-document.querySelectorAll('details').forEach(d=>d.ontoggle=()=>{if(d.open)chartCache.forEach((chart,id)=>{if(d.contains($(id)))chart.resize()})})
+document.querySelectorAll('details').forEach(d=>d.ontoggle=()=>{if(d.open)d.querySelectorAll(".plot").forEach(el=>el.pendingPlot?.());if(d.open)chartCache.forEach((chart,id)=>{if(d.contains($(id)))chart.resize()})})
 
 
 function probabilityMatrix(){
@@ -335,4 +341,4 @@ function waves(){
  }).join(''))
  $('waves').querySelectorAll('button').forEach(b=>b.onclick=()=>choose(b.dataset.k,winter))
 }
-opening();analogs();impact(0);cityComparison();refresh()
+bindExplore();opening();introStory();analogs();impact(0);cityComparison();refresh()

@@ -1,0 +1,66 @@
+#rollYears{display:flex;font-size:13px;margin-top:2em}
+#rollYears span{width:9em}
+#rollYears i{flex:1;text-align:center;font-style:normal;min-width:0}
+#stripes{margin-top:6px}
+#stripes .picked{outline:1px solid var(--color-ink);z-index:1}
+#stripes .stripe:first-child{border-bottom:5px solid var(--color-paper);font-weight:bold}
+#editWeek{position:relative;display:grid;grid-template-columns:repeat(7,1fr);padding:30px 0;background:linear-gradient(#f5e4dd,transparent 40%,transparent 60%,#dceaf2)}
+#editWeek svg{position:absolute;top:30px;width:100%;pointer-events:none}
+#editWeek label{display:grid;min-width:0;text-align:center;justify-items:center;position:relative}
+#editWeek input{writing-mode:vertical-lr;direction:rtl;opacity:0;cursor:ns-resize;display:block;width:100%;height:auto;aspect-ratio:100/220;margin:0;min-width:0}
+#editWeek label:focus-within{outline:2px solid var(--cold)}
+#editWeek label b,#editWeek label{font-size:clamp(11px,1.4vw,16px)}
+#editWeek label b{position:absolute;bottom:-25px}
+#editWeek label{font-size:0}
+#editWeek label:before{content:attr(data-day);position:absolute;top:-24px;font-size:13px}
+#ring svg,#carto svg,#people svg,#twins canvas{display:block;width:100%;margin:auto}
+#ring svg,#twins canvas{max-width:340px}
+#people{max-height:460px;overflow:auto;margin-block:18px}
+#people svg{max-width:238px}
+#carto svg{max-height:460px}
+#carto g,#ring g[data-i]{cursor:pointer}
+#ringDate,#pulseDay{width:100%}
+#pulse{padding:14px 0}
+#pulse>div{display:flex;width:calc(100% - var(--shift));margin-left:var(--shift)}
+#pulse button{flex:0 0 calc(1200% / var(--free));border:0;font-size:13px;padding:3px}
+
+#pulse{overflow:hidden}
+#pulse button[aria-pressed=true],#phaseButtons button[aria-pressed=true],#dumbbells button[aria-pressed=true]{background:#e3eaf0;outline:1px solid var(--color-ink)}
+#pulse svg{display:block;width:100%}
+#dumbbells{max-height:480px;overflow:auto}
+#dumbbells button{display:grid;width:100%;align-items:center;grid-template-columns:4em 4em 1fr 4em;gap:10px;border:0;font-size:14px}
+#dumbbells span{position:relative}
+#dumbbells i,#dumbbells em{position:absolute;background:var(--color-muted);height:2px}
+#dumbbells em{width:10px;height:10px;border-radius:50%;background:var(--hot);transform:translate(-50%,-40%)}
+#dumbbells em:last-child{background:var(--cold)}
+#dumbbells b:first-child{color:var(--hot)}
+#dumbbells b:last-child{color:var(--cold)}
+.indexTrack{height:6px;background:linear-gradient(90deg,var(--cold),var(--rule),var(--hot));position:relative;margin-bottom:18px}
+.indexTrack i{position:absolute;background:var(--color-ink);width:3px;height:18px;top:-6px}
+.six{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:14px;gap:12px}
+.six b{display:block}
+#twins h4{text-align:center}
+@media(max-width:650px){
+ #rollYears span{width:6em}
+ #rollYears{font-size:11px}
+ #pulse button{font-size:11px;padding:3px 0}
+ #dumbbells button{font-size:12px;padding:8px 0}
+ #editWeek input{min-height:0}
+}
+#editWeek label{margin:0;justify-content:center}
+#editWeek label:before{left:0;right:0;top:-23px}
+#editWeek label b{left:0;right:0}
+#editWeek label:focus-within{outline-offset:-1px}
+#workbench{position:relative;isolation:isolate}
+#workbench:before{content:"";position:absolute;inset:0 calc((100% - 99vw)/2);pointer-events:none;z-index:-1;box-shadow:inset 0 0 95px var(--glow,transparent);transition:box-shadow .35s}
+#pulse button{min-width:0;box-sizing:border-box}
+#rollYears i{overflow:hidden}
+#people{scrollbar-width:thin}
+#stationRead{border-left:2px solid var(--cold);padding-left:1em}
+#phaseButtons{gap:6px}
+@media(prefers-reduced-motion:reduce){#workbench:before{transition:none}}
+
+#editWeek{grid-template-columns:repeat(7,minmax(0,1fr));box-sizing:content-box;aspect-ratio:700/220}
+#editWeek label{display:block;position:relative;height:100%;width:100%}
+#editWeek label input{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+#editWeek label:before,#editWeek label b{text-align:center}

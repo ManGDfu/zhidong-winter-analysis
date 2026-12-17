@@ -29,7 +29,7 @@ function fit(a,control=false){
 }
 const interval=f=>f.b==null?'样本不足':fmt(f.b)+'（95% 区间 '+fmt(f.lo)+' 至 '+fmt(f.hi)+'，n = '+f.n+'）'
 const chartCache=new Map()
-const axis={axisLabel:{color:gray,hideOverlap:true},axisLine:{lineStyle:{color:rule}},splitLine:{lineStyle:{color:rule,opacity:.48}}}
+const axis={axisLabel:{color:"#43596b",fontSize:13,hideOverlap:true},axisLine:{lineStyle:{color:rule}},splitLine:{lineStyle:{color:rule,opacity:.48}}}
 const value=name=>({...axis,type:'value',name,nameTextStyle:{color:gray},nameLocation:'center',nameGap:31})
 const category=data=>({...axis,type:'category',data,axisTick:{show:false},splitLine:{show:false}})
 const line=(name,a,color=blue)=>({name,type:'line',data:a.map(round),showSymbol:a.length<35,symbol:'circle',symbolSize:5,color})
@@ -37,10 +37,12 @@ const bar=(name,a,color=blue)=>({...line(name,a,color),type:'bar',barMaxWidth:28
 const scatter=(name,data,color=red)=>({name,type:'scatter',symbolSize:10,data,color})
 function chart(id,series,labels=Y,extra={},click=null){
  const el=$(id)
- const c=chartCache.get(id)||echarts.init(el,null,{renderer:'canvas'})
+ if(!el.clientWidth){el.pendingPlot=()=>chart(id,series,labels,extra,click);return}
+ el.pendingPlot=null
+ const c=chartCache.get(id)||echarts.init(el,null,{renderer:'canvas',devicePixelRatio:Math.max(2,window.devicePixelRatio||1)})
  chartCache.set(id,c)
  c.setOption({animation:false,color:[blue,red,navy],textStyle:{color:navy},grid:{left:14,right:18,top:44,bottom:12,containLabel:true},
- tooltip:{trigger:'axis',confine:true,renderMode:'richText'},legend:{show:series.length>1,top:0,type:'scroll',textStyle:{color:navy}},
+ tooltip:{trigger:'axis',confine:true,renderMode:'richText'},legend:{show:series.length>1,top:0,type:'scroll',textStyle:{color:"#263e52",fontSize:15,fontWeight:500},itemGap:20},
  xAxis:category(labels),yAxis:value(''),series,...extra},true)
  c.off('click')
  if(click)c.on('click',click)

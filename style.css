@@ -196,3 +196,23 @@ blockquote{font:23px/1.65 var(--font-display);margin:var(--space-lg) 0}
 #waves button{font-size:13px;grid-template-columns:6em minmax(0,1fr)}
 #violin text{font-size:21px}
 }
+.chapter select,.chapter select:hover,.chapter select:focus,.chapter select option{color:#81372f;background:#f7f3ee;border-color:#bda69b}
+.chapter select option:checked{background:#f2e4dd;color:#672921}
+.chapter small,.chapter .mapLegend{color:#40576a;font-size:14px;line-height:1.75}
+.chapter .finding{font:clamp(19px,1.6vw,25px)/1.75 var(--font-display);max-width:44em;padding-left:1em;border-left:3px solid #903f32;margin:1.6em 0}
+#topics button,#portrait button{margin:4px 8px 4px 0;padding:6px 10px;border-bottom:1px solid var(--rule)}
+#topics button[aria-pressed=true],#portrait button:hover{background:#efe2dc;color:#74312b}
+#voices{height:220px;overflow:auto;margin-top:16px}
+#voices p{font-size:16px;margin:0;padding:12px 0;border-top:1px solid var(--rule)}
+#voices a{font-size:14px}
+#pair{margin:36px 0}
+#pair button,.measure{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;font-variant-numeric:tabular-nums}
+#pair i,.measure i{display:block;background:var(--cold);height:12px}
+#pair button:nth-child(2) i{background:var(--hot)}
+#pair button:hover{color:#81372f}
+.measure span{flex:1;background:var(--rule)}
+.measure{font-size:15px}
+#portrait p{font-size:17px;line-height:1.65}
+#portrait h4{margin-top:18px}
+.chapter details{margin-top:24px}
+@media(max-width:650px){#pair button{font-size:14px;gap:6px}.measure{font-size:13px}.chapter .finding{font-size:18px}}
